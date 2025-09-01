@@ -12,7 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('comfort_categories', function (Blueprint $table) {
-            $table->id();
+            $table->bigIncrements('id');
+            $table->string('name')->unique();
+            $table->integer('level_rank')->unique();
             $table->timestamps();
         });
     }
